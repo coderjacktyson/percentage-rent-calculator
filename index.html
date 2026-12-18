@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Percentage Rent Calculator</title><style>body{font-family:Arial,sans-serif;max-width:640px;margin:40px auto;padding:20px;line-height:1.6}label{display:block;margin:14px 0 4px}input{width:100%;padding:10px;box-sizing:border-box}button{margin-top:18px;padding:11px 22px;cursor:pointer}#result{font-size:1.25rem;font-weight:bold;margin-top:20px}</style></head>
+<body><h1>Calculate Percentage Rent</h1><p>Percentage rent = (sales above breakpoint) x percentage rate. With no breakpoint, percentage rent = sales x rate. Example: sales 500,000, breakpoint 300,000, rate 5% gives 10,000.</p>
+<label for="sales">Gross sales</label><input id="sales" type="number" step="any" placeholder="e.g. 500000">
+<label for="bp">Breakpoint (0 if none)</label><input id="bp" type="number" step="any" placeholder="e.g. 300000">
+<label for="rate">Percentage rate (%)</label><input id="rate" type="number" step="any" placeholder="e.g. 5">
+<button id="calc" type="button">Calculate</button><p id="result" aria-live="polite"></p>
+<script>document.getElementById('calc').addEventListener('click',function(){var s=parseFloat(document.getElementById('sales').value),b=parseFloat(document.getElementById('bp').value)||0,rate=parseFloat(document.getElementById('rate').value),r=document.getElementById('result');if(isNaN(s)||isNaN(rate)||s<0||b<0||rate<0){r.textContent='Please enter valid non-negative values.';return;}var above=Math.max(0,s-b),rent=above*rate/100;r.textContent='Percentage rent = '+rent.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});});</script></body></html>
